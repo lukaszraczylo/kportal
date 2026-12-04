@@ -64,11 +64,10 @@ homebrew_casks:
     license: MIT
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr",
-                           args: ["-dr", "com.apple.quarantine", "#{staged_path}/kportal"]
-          end
+        # Homebrew deprecated the Ruby preflight/postflight stanzas; casks only
+        # install on macOS, so the old OS.mac? guard is no longer needed.
+        install_steps: |
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/kportal"]
 
 signs:
   - cmd: cosign
