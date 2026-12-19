@@ -261,7 +261,7 @@ func TestDiscovery_ListServices_WithClient(t *testing.T) {
 				Type:     corev1.ServiceTypeClusterIP,
 				Selector: map[string]string{"app": "api"},
 				Ports: []corev1.ServicePort{
-					{Port: 8080, TargetPort: intstr.FromInt(8080)},
+					{Port: 8080, TargetPort: intstr.FromInt32(int32(8080))},
 				},
 			},
 		},
@@ -480,7 +480,7 @@ func TestPortForwarder_GetPodForResource_Service(t *testing.T) {
 			Spec: corev1.ServiceSpec{
 				Selector: map[string]string{"app": "backend"},
 				Ports: []corev1.ServicePort{
-					{Port: 80, TargetPort: intstr.FromInt(8080)},
+					{Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
 				},
 			},
 		},
@@ -505,7 +505,7 @@ func TestPortForwarder_GetPodForResource_ServiceNoSelector(t *testing.T) {
 			Spec: corev1.ServiceSpec{
 				// No selector
 				Ports: []corev1.ServicePort{
-					{Port: 80, TargetPort: intstr.FromInt(8080)},
+					{Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
 				},
 			},
 		},
@@ -538,7 +538,7 @@ func TestPortForwarder_GetPodForResource_ServiceNoRunningPods(t *testing.T) {
 			Spec: corev1.ServiceSpec{
 				Selector: map[string]string{"app": "backend"},
 				Ports: []corev1.ServicePort{
-					{Port: 80, TargetPort: intstr.FromInt(8080)},
+					{Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
 				},
 			},
 		},
@@ -571,7 +571,7 @@ func TestPortForwarder_Forward_ServiceResolution(t *testing.T) {
 			Spec: corev1.ServiceSpec{
 				Selector: map[string]string{"app": "backend"},
 				Ports: []corev1.ServicePort{
-					{Port: 80, TargetPort: intstr.FromInt(8080)},
+					{Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
 				},
 			},
 		},
