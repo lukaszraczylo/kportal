@@ -25,7 +25,7 @@ func TestResolveTargetPort(t *testing.T) {
 			name: "numeric targetPort",
 			servicePort: corev1.ServicePort{
 				Port:       80,
-				TargetPort: intstr.FromInt(8000),
+				TargetPort: intstr.FromInt32(int32(8000)),
 			},
 			service: &corev1.Service{
 				ObjectMeta: metav1.ObjectMeta{
@@ -82,7 +82,7 @@ func TestResolveTargetPort(t *testing.T) {
 			name: "targetPort not set - defaults to service port",
 			servicePort: corev1.ServicePort{
 				Port:       80,
-				TargetPort: intstr.FromInt(0), // Not set
+				TargetPort: intstr.FromInt32(int32(0)), // Not set
 			},
 			service: &corev1.Service{
 				ObjectMeta: metav1.ObjectMeta{

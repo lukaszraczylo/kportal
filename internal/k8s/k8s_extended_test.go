@@ -168,11 +168,11 @@ func TestDiscovery_ListNamespaces_WithFakeClient(t *testing.T) {
 func TestDiscovery_ListServices_WithPorts(t *testing.T) {
 	objects := []runtime.Object{
 		createTestService("web-svc", "default", map[string]string{"app": "web"}, []corev1.ServicePort{
-			{Name: "http", Port: 80, TargetPort: intstr.FromInt(8080)},
-			{Name: "https", Port: 443, TargetPort: intstr.FromInt(8443)},
+			{Name: "http", Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
+			{Name: "https", Port: 443, TargetPort: intstr.FromInt32(int32(8443))},
 		}),
 		createTestService("api-svc", "default", map[string]string{"app": "api"}, []corev1.ServicePort{
-			{Port: 8080, TargetPort: intstr.FromInt(8080)},
+			{Port: 8080, TargetPort: intstr.FromInt32(int32(8080))},
 		}),
 	}
 

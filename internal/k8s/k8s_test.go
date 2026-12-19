@@ -268,10 +268,10 @@ func TestDiscovery_ListServices(t *testing.T) {
 			name: "list services",
 			objects: []runtime.Object{
 				createTestService("svc1", "default", map[string]string{"app": "test"}, []corev1.ServicePort{
-					{Port: 80, TargetPort: intstr.FromInt(8080)},
+					{Port: 80, TargetPort: intstr.FromInt32(int32(8080))},
 				}),
 				createTestService("svc2", "default", map[string]string{"app": "other"}, []corev1.ServicePort{
-					{Port: 443, TargetPort: intstr.FromInt(8443)},
+					{Port: 443, TargetPort: intstr.FromInt32(int32(8443))},
 				}),
 			},
 			expectedLen: 2,
